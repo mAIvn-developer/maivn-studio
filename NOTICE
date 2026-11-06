@@ -1,0 +1,16 @@
+maivn-studio
+Copyright (c) 2024-2026 mAIvn, LLC.
+https://maivn.io/
+
+mAIvn licensing revision: 1.1 (2026-09-21).
+License identifier: BUSL-1.1.
+This revision identifies mAIvn's accompanying license and notice package;
+it does not change the version of a standard license.
+
+The compiled mAIvn Design Library files included in the frontend (styles,
+design tokens, components, and brand assets) are licensed separately under
+the mAIvn Proprietary License and are not part of the Licensed Work. The
+grants in LICENSE do not extend to them.
+
+Third-party materials remain subject to their own licenses and notices.
+This notice does not replace those licenses or grant trademark rights.

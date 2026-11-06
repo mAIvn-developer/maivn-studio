@@ -1,9 +1,17 @@
 name: Publish PyPI
 
+# Trusted publishing (OIDC): PyPI's publisher for this project is bound to this
+# repository, this workflow file name and the "pypi" environment. Keep all three.
+
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: maivn-studio-pypi-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -14,7 +22,37 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Publish the prebuilt wheel to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+
+      - name: Release guard self-test (offline)
+        run: uv run --with packaging --no-project --python 3.12 python scripts/release_guard_test.py
+      - name: Validate release version
+        # release_guard imports tomllib (3.11+ stdlib); pin the interpreter explicitly.
+        run: uv run --with packaging --no-project --python 3.12 python scripts/release_guard.py
+
+      - name: Verify prebuilt artifact
+        run: python scripts/check_release_artifact.py
+
+      - name: Validate distributions
+        run: uvx twine check dist/*
+
+      - name: Clean wheel consumer smoke (Python 3.10 and 3.12)
+        run: |
+          for version in 3.10 3.12; do
+            uv venv ".consumer-$version" --python "$version"
+            uv pip install --python ".consumer-$version/bin/python" dist/*.whl
+            ".consumer-$version/bin/python" scripts/consumer_smoke.py
+            ".consumer-$version/bin/python" -m maivn_studio --help
+            ".consumer-$version/bin/maivn" --help
+          done
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
