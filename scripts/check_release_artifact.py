@@ -18,7 +18,7 @@ with zipfile.ZipFile(wheel) as archive:
     assert metadata['Name'] == manifest['name']
     assert metadata['Version'] == manifest['version']
     assert metadata['Requires-Python'] == '>=3.10'
-    assert 'maivn<3,>=2.8.0' in metadata.get_all('Requires-Dist', [])
+    assert 'maivn<4,>=2.8.0' in metadata.get_all('Requires-Dist', [])
     for filename in ('__main__.py', 'static/index.html', 'static/THIRD_PARTY_NOTICES'):
         assert archive.read('maivn_studio/' + filename)
 print(json.dumps({'artifact': wheel.name, 'sha256': manifest['sha256'], 'status': 'PASS'}))
