@@ -1,7 +1,12 @@
-# maivn-studio 2.6.1
+# mAIvn Studio 2.7.0
 
-This artifact-only release contains the verified Studio backend and frontend bundle. Source identities and the artifact digest are recorded in `release-manifest.json`.
+Install Studio with Python 3.11 or later.
 
-Install with `python -m pip install maivn-studio==2.6.1`, then run `maivn studio`. Requires maivn 2.8.0 or later and Python 3.10 or later.
+```bash
+python -m pip install maivn-studio==2.7.0
+maivn studio
+```
 
-The publishing workflow verifies the artifact digest and metadata, checks the exact release tag and PyPI version, and tests installation on Python 3.10 and 3.12 before trusted publication.
+This release requires the mAIvn SDK from 3.3.0 up to, but excluding, 4.0. The wheel contains the Studio backend and built frontend. See [the developer guides](https://developer.maivn.io/docs) for configuration and examples.
+
+The release manifest records the source revisions, frontend fingerprint and wheel checksum. The publishing workflow checks the release tag, package metadata and wheel contents, then tests installation with Python 3.11 and 3.12.
