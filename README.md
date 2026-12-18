@@ -1,9 +1,9 @@
-# mAIvn Studio 2.7.0
+# mAIvn Studio 2.8.0
 
 Install Studio with Python 3.11 or later.
 
 ```bash
-python -m pip install maivn-studio==2.7.0
+python -m pip install maivn-studio==2.8.0
 maivn studio
 ```
 
