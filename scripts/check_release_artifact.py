@@ -18,7 +18,7 @@ with zipfile.ZipFile(wheel) as archive:
     assert metadata['Name'] == manifest['name']
     assert metadata['Version'] == manifest['version']
     assert metadata['Requires-Python'] == '>=3.11'
-    assert 'maivn<4,>=3.3.0' in metadata.get_all('Requires-Dist', [])
+    assert 'maivn<4,>=3.7.0' in metadata.get_all('Requires-Dist', [])
     fingerprint = archive.read('maivn_studio/static.fingerprint').decode().strip()
     assert fingerprint == manifest['frontend_fingerprint']
     sources = [path for path in archive.namelist() if path.startswith('maivn_studio/')]

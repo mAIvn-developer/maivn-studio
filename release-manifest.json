@@ -1,12 +1,12 @@
 {
   "name": "maivn-studio",
-  "version": "2.10.0",
-  "wheel": "maivn_studio-2.10.0-py3-none-any.whl",
-  "sha256": "b97a2ae3725037f6912eff3efa5a757b27e6b445bf428658409f896a9c686688",
-  "platform_source": "b92145823ebfdf2b50465e59a819f50d96ab8778",
-  "studio_source": "841a55abdfe5ada0a11b5cb79fb68e70bdc5dafd",
-  "sdk_source": "9e66db844b20a79cb68bb8acd6b805abe22afc02",
-  "contracts_source": "47f57c42cefd007aa3feb4b2e224f9407f3439e0",
-  "frontend_fingerprint": "sha256:da7f24e9f7d3f3552fdf37e0af22a8d3516b692fd5bd561124bfd9a03b96c6f1",
-  "packaged_source_files_verified": 189
+  "version": "2.11.0",
+  "wheel": "maivn_studio-2.11.0-py3-none-any.whl",
+  "sha256": "d9ccec472d62ee4ce1a29cad083a1da1e151ab51d1d994d2ebd0f77bea106e4a",
+  "platform_source": "f0c44dc4699c199e02f290190bf874dc77561e9a",
+  "studio_source": "6bb8377d77a8ae8d7926ac84b86d9f35c84beebb",
+  "sdk_source": "7e293952ef7f9b12261bfeca75e8eb40b424062f",
+  "contracts_source": "fa5d3fd0789e62ee55ffbb0aa4e05b4454f62cb7",
+  "frontend_fingerprint": "sha256:9271f1ff09511458aa265d403f9c5ec6009fd03299f47831c8d1e3b2a2f3c35d",
+  "packaged_source_files_verified": 190
 }
